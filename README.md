@@ -8,62 +8,43 @@ No, this is not meant for cheating. :) Try to solve it yourself first! This is p
 
 ## stack
 
-This utility uses the [Serverless Framework](https://github.com/serverless) to deploy a simple `httpApi` on AWS using `lambda` functions to retrieve English dictionary information.
+This utility uses the [Serverless Framework](https://www.serverless.com/framework) (v4) to deploy a simple `httpApi` on AWS: a single Node.js 26 `lambda` function running [Express](https://expressjs.com) via [serverless-http](https://github.com/dougmoscrop/serverless-http), which serves both the UI and the search API.
 
 ### resources
 - [httpApi event docs](https://www.serverless.com/framework/docs/providers/aws/events/http-api/)
 - [serverless-http GitHub repository](https://github.com/dougmoscrop/serverless-http)
 
 ## todo
-- [ ] programatically assign a custom domain name during deployment
+- [ ] programmatically assign a custom domain name during deployment
 - [ ] add support for other word lengths
 - [ ] additional language support (?)
 - [ ] replace API search with in-memory/JSON search (API is overkill, but created to abstract for other data sets later)
 - [ ] replace front-end with React or similar (?)
-- [ ] test coverage, CI/CD, linting
+- [ ] test coverage, CI/CD
+- [x] linting
 
 ## usage
 
 ### getting started
 
+Requires Node.js 26 (see `.nvmrc`; with nvm, run `nvm use`).
+
 - install dependencies: `npm install`
-- run locally using [express.js](http://expressjs.com): `npm run watch` (for dev/testing)
-- run locally using [serverless-offline](https://github.com/dherault/serverless-offline): `npm run offine` (simulates AWS API request/response)
+- run locally using [Express](https://expressjs.com): `npm run watch` (auto-restarts on changes; http://localhost:3000)
+- run locally using [serverless-offline](https://github.com/dherault/serverless-offline): `npm run offline` (simulates the AWS API request/response)
+- lint and auto-fix: `npm run lint`
 - deploy to AWS: `npm run deploy`
 
 ### deployment
 
-To deploy this application assumes you have AWS CLI crednetials already configured with required permissions. See Serverless Framework's [AWS Provider Documentation](https://www.serverless.com/framework/docs/providers/aws/) for details.
+Deploying assumes you have AWS credentials configured with the required permissions. See the Serverless Framework [AWS credentials docs](https://www.serverless.com/framework/docs/providers/aws/guide/credentials) for details.
 
-After running deploy, you should see output similar to:
+Serverless Framework v4 also requires a (free for individuals and small organizations) Serverless account: you'll be prompted to log in on first deploy, or set `SERVERLESS_ACCESS_KEY` in CI.
 
-```bash
-Serverless: Packaging service...
-Serverless: Excluding development dependencies...
-Serverless: Creating Stack...
-Serverless: Checking Stack create progress...
-........
-Serverless: Stack create finished...
-Serverless: Uploading CloudFormation file to S3...
-Serverless: Uploading artifacts...
-Serverless: Uploading service wordle-helper.zip file to S3 (711.23 KB)...
-Serverless: Validating template...
-Serverless: Updating Stack...
-Serverless: Checking Stack update progress...
-.................................
-Serverless: Stack update finished...
-Service Information
-service: wordle-helper
-stage: dev
-region: us-east-1
-stack: wordle-helper-dev
-resources: 11
-api keys:
-  None
-endpoints:
-  ANY - https://xxxxxxx.execute-api.us-east-1.amazonaws.com
+`npm run deploy` deploys the `dev` stage to `us-east-1` by default and prints the API endpoint when it finishes, e.g.:
+
+```
+endpoint: ANY - https://xxxxxxxxxx.execute-api.us-east-1.amazonaws.com
 functions:
   api: wordle-helper-dev-api
-layers:
-  None
 ```
