@@ -19,7 +19,7 @@ app.get("/search", (req, res,) => {
     const matchStart = start ? word.startsWith(start.toLowerCase()) : true;
     const matchContains = contains ? word.toLowerCase().includes(contains.toLowerCase()) : true;
     const matchExcludes = excludes ? !wordContains(word.toLowerCase(), excludes.toLowerCase().split("")) : true;
-    const matchEnd = end ? word.endsWith(end) : true;
+    const matchEnd = end ? word.endsWith(end.toLowerCase()) : true;
 
     return matchStart && matchContains && matchExcludes && matchEnd;
   });
