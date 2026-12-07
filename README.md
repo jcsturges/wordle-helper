@@ -2,7 +2,7 @@
 
 # wordle-helper
 
-A simple dictionary utility for solving Wordle puzzles (e.g. on [powerlanguage.co.uk/wordle](https://www.powerlanguage.co.uk/wordle/)).
+A simple dictionary utility for solving Wordle puzzles (e.g. on [nytimes.com/games/wordle](https://www.nytimes.com/games/wordle/index.html)).
 
 No, this is not meant for cheating. :) Try to solve it yourself first! This is purely a hobby project.
 
