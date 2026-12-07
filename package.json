@@ -9,13 +9,19 @@
     "watch": "nodemon server.local.js"
   },
   "dependencies": {
-    "express": "^5.1.0",
-    "serverless-http": "^3.2.0"
+    "express": "^5.3.0",
+    "serverless-http": "^4.0.0"
   },
   "devDependencies": {
-    "eslint": "^8.48.0",
-    "nodemon": "^3.1.10",
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.0.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "nodemon": "^3.1.14",
     "serverless": "^3.40.0",
     "serverless-offline": "^8.8.1"
+  },
+  "engines": {
+    "node": ">=26"
   }
 }
