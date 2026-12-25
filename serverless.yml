@@ -5,6 +5,7 @@ provider:
   name: aws
   runtime: nodejs26.x
   versionFunctions: false
+  logRetentionInDays: 90
 
 # TODO: setup custom domain name
 # plugins:
